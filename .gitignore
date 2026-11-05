@@ -1,0 +1,19 @@
+# Data: can be rebuilt from dataset links (see README)
+data/raw/
+data/interim
+
+# Virtual environment: rebuilt from requirements.txt
+.venv/
+
+# Models and training logs: large, rebuilt by the notebook
+# The last model (Model A) gets an exception later
+models/*
+runs/
+
+# Python and Jupyter caches
+__pycache__/
+.ipynb_checkpoints/
+
+# Editor and Windows clutter
+.vscode/
+Thumbs.db
