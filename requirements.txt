@@ -1,0 +1,25 @@
+# PyTorch's GPU builds live on PyTorch's own server
+--extra-index-url https://download.pytorch.org/whl/cu132
+
+# Deep learning
+torch
+torchvision
+torchinfo          # layer-by-layer model summaries
+tensorboard        # live training curves
+
+# Pose keypoints and video
+mediapipe
+opencv-contrib-python  # the OpenCV that mediapipe uses
+
+# Data and machine learning
+numpy
+pandas
+pyarrow            # fast Parquet files for pandas
+scikit-learn
+optuna             # hyperparameter tuning
+
+# Plots, progress bars, tests, notebooks
+matplotlib
+tqdm
+pytest
+ipykernel          # lets VS Code run notebooks in this environment
