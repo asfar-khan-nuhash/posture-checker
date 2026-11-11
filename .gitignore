@@ -17,3 +17,7 @@ __pycache__/
 # Editor and Windows clutter
 .vscode/
 Thumbs.db
+
+# Made by pip install -e and by pytest
+*.egg-info/
+.pytest_cache/

@@ -23,3 +23,6 @@ matplotlib
 tqdm
 pytest
 ipykernel          # lets VS Code run notebooks in this environment
+
+# Project's personal helpers
+-e .
