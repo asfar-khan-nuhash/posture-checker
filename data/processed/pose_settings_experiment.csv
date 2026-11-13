@@ -1,0 +1,5 @@
+setting,diagonal,front,side,overall
+A: Image mode,86.5,47.6,96.7,77.4
+B: Video mode,93.3,50.8,98.7,81.2
+"C: Image mode, detection 0.3",90.4,54.6,98.1,81.4
+"D: Video mode, detection 0.3",89.9,47.8,98.0,79.0

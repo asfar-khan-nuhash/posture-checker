@@ -1,6 +1,7 @@
 # Data: can be rebuilt from dataset links (see README)
 data/raw/
 data/interim
+data/processed/examples.parquet
 
 # Virtual environment: rebuilt from requirements.txt
 .venv/
