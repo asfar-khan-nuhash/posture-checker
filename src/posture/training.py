@@ -2,10 +2,8 @@
 
 import shutil
 from pathlib import Path
-
 import numpy as np
 import pandas as pd
-
 import torch
 from torch import nn
 from torch.utils.data import DataLoader
@@ -61,6 +59,7 @@ def train_model(model: nn.Module, train_loader: DataLoader, val_loader: DataLoad
 
     val_frames has video_id and label for every validation example, in loader order.
     extra is saved in the checkpoint next to the weights (e.g. how the inputs were scaled).
+    A log line prints every print_every epochs; print_every=0 trains silently.
     Returns the history: one row per epoch with both losses and the validation scores.
     """
     
@@ -91,7 +90,7 @@ def train_model(model: nn.Module, train_loader: DataLoader, val_loader: DataLoad
             else:
                 waited += 1
             
-            if epoch % print_every == 0:
+            if print_every and epoch % print_every == 0:
                 print(f"epoch {epoch:3d} | train loss {train_loss:.3f} | val loss {val_loss:.3f}"
                       f" | val video F1 {scores['video_f1']:.3f}")
             
@@ -101,7 +100,8 @@ def train_model(model: nn.Module, train_loader: DataLoader, val_loader: DataLoad
     finally:
         writer.close()
 
-    print(f"Stopped after epoch {epoch}; best epoch {best_epoch} (val loss {best_loss:.3f})")
+    if print_every:
+        print(f"Stopped after epoch {epoch}; best epoch {best_epoch} (val loss {best_loss:.3f})")
     
     model.load_state_dict(torch.load(checkpoint_path, map_location=device)["weights"])
     
