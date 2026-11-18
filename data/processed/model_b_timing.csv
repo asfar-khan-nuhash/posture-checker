@@ -1,0 +1,5 @@
+,value
+"loading, 0 workers (images/s)",169.3218448481846
+"loading, 3 workers (images/s)",501.71907377735243
+training (images/s),551.4651394806157
+peak GPU memory (GB),0.5230650901794434
