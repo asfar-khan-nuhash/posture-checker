@@ -20,11 +20,13 @@ iniconfig==2.3.1
 ipykernel==7.4.0
 ipython==9.18.1
 ipython_pygments_lexers==1.1.1
+ipywidgets==8.1.9
 jedi==0.20.1
 Jinja2==3.1.6
 joblib==1.6.0
 jupyter_client==8.10.0
 jupyter_core==5.9.1
+jupyterlab_widgets==3.0.17
 kiwisolver==1.5.1
 Mako==1.4.3
 Markdown==3.11.2
@@ -77,3 +79,4 @@ typing_extensions==4.16.0
 tzdata==2026.6
 wcwidth==0.9.4
 Werkzeug==3.1.9
+widgetsnbextension==4.0.16
