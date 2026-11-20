@@ -3,13 +3,15 @@
 from collections.abc import Sequence
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import torch
 from PIL import Image, ImageOps
 from torch import nn
-from torch.utils.data import Dataset
+from torch.utils.data import DataLoader, Dataset
 from torchvision.models import ResNet18_Weights, resnet18
 from torchvision.transforms import v2
+from tqdm.auto import tqdm
 
 IMAGENET_MEAN = [0.485, 0.456, 0.406]  # the colour averages ResNet-18 was trained with
 IMAGENET_STD = [0.229, 0.224, 0.225]
@@ -96,3 +98,14 @@ class FrameResNet(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         
         return self.net(x).squeeze(1)  # (batch, 1) → (batch,)
+
+@torch.no_grad()
+def resnet_features(loader: DataLoader, device: torch.device, pretrained: bool = True) -> np.ndarray:
+    """ResNet-18's 512 ImageNet features for every image in the loader: the numbers Model B's last layer reads."""
+
+    net = resnet18(weights=ResNet18_Weights.DEFAULT if pretrained else None)
+    net.fc = nn.Identity()  # keep the 512 numbers but skip the 1,000 class layer
+    net.eval().to(device)  # eval: batch norm uses ImageNet's stored statistics, not each batch's
+    batches = [net(x.to(device)).cpu() for x, _ in tqdm(loader, desc="ResNet features")]
+    
+    return torch.cat(batches).numpy()

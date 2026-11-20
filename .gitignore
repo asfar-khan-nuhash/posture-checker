@@ -2,6 +2,7 @@
 data/raw/
 data/interim
 data/processed/examples.parquet
+data/processed/resnet_features.parquet
 
 # Virtual environment: rebuilt from requirements.txt
 .venv/

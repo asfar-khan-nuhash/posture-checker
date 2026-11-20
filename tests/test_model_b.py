@@ -4,8 +4,15 @@ import pandas as pd
 import torch
 from PIL import Image
 from torchvision.transforms import v2
+from torch.utils.data import DataLoader
 
-from posture.model_b import FrameDataset, FrameResNet, crop_to_box, frame_transforms, person_boxes
+from posture.model_b import (FrameDataset, 
+                             FrameResNet, 
+                             crop_to_box, 
+                             frame_transforms, 
+                             person_boxes,
+                             resnet_features
+                             )
 
 
 def trainable(model: torch.nn.Module) -> int:
@@ -65,3 +72,10 @@ def test_a_cropped_frame_shows_only_the_box(tmp_path):
     x, _ = FrameDataset(frames, tmp_path, plain, size=32, crop_margin=0)[0]
     
     assert x[0].min() == 1 and x[2].max() == 0  # all red, no blue left
+
+def test_resnet_features_gives_512_numbers_per_image(tmp_path):
+    for name in ("a.png", "b.png"):
+        Image.new("RGB", (40, 30), color=(10, 200, 30)).save(tmp_path / name)
+    frames = pd.DataFrame({"frame_path": ["a.png", "b.png"], "label": [1, 0]})
+    loader = DataLoader(FrameDataset(frames, tmp_path, frame_transforms(train=False), size=64), batch_size=2)
+    assert resnet_features(loader, "cpu", pretrained=False).shape == (2, 512)  # random weights: no download
