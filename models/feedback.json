@@ -1,0 +1,145 @@
+{
+  "settings": {
+    "seed": 42,
+    "fps": 10,
+    "image_size": 224,
+    "n_test_people": 5,
+    "n_folds": 5,
+    "exercises": [
+      "push_up",
+      "squat"
+    ],
+    "frame_longest": 512,
+    "pose_video_mode": true,
+    "pose_min_detection": 0.5,
+    "min_body_visibility": 0.5,
+    "rep_min_drop": 30,
+    "rep_min_gap": 10,
+    "key_window": 2,
+    "batch_size": 256,
+    "max_epochs": 60,
+    "patience": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "hidden": 128,
+    "dropout": 0.3,
+    "clip": 5.0,
+    "b_batch_size": 64,
+    "b_lr_head": 0.001,
+    "b_lr_finetune": 0.0001,
+    "b_max_epochs": 10,
+    "b_patience": 3,
+    "num_workers": 3,
+    "b_frame_step": 1,
+    "crop_margin": 0.1,
+    "n_trials": 40,
+    "final_seeds": [
+      42,
+      43,
+      44
+    ],
+    "fault_percentile": 0.9,
+    "min_usable_frames": 10
+  },
+  "limits": [
+    {
+      "exercise": "push_up",
+      "fault": "shallow push-up",
+      "view": "diagonal",
+      "measure": "depth",
+      "direction": "above",
+      "limit": 110.65,
+      "videos": 19
+    },
+    {
+      "exercise": "push_up",
+      "fault": "shallow push-up",
+      "view": "front",
+      "measure": "depth",
+      "direction": "above",
+      "limit": 107.13,
+      "videos": 19
+    },
+    {
+      "exercise": "push_up",
+      "fault": "shallow push-up",
+      "view": "side",
+      "measure": "depth",
+      "direction": "above",
+      "limit": 117.35,
+      "videos": 19
+    },
+    {
+      "exercise": "push_up",
+      "fault": "hips out of line",
+      "view": "diagonal",
+      "measure": "body_line",
+      "direction": "below",
+      "limit": 142.37,
+      "videos": 19
+    },
+    {
+      "exercise": "push_up",
+      "fault": "hips out of line",
+      "view": "side",
+      "measure": "body_line",
+      "direction": "below",
+      "limit": 163.59,
+      "videos": 19
+    },
+    {
+      "exercise": "squat",
+      "fault": "shallow squat",
+      "view": "diagonal",
+      "measure": "depth",
+      "direction": "above",
+      "limit": 114.24,
+      "videos": 20
+    },
+    {
+      "exercise": "squat",
+      "fault": "shallow squat",
+      "view": "front",
+      "measure": "depth",
+      "direction": "above",
+      "limit": 133.26,
+      "videos": 20
+    },
+    {
+      "exercise": "squat",
+      "fault": "shallow squat",
+      "view": "side",
+      "measure": "depth",
+      "direction": "above",
+      "limit": 92.26,
+      "videos": 20
+    },
+    {
+      "exercise": "squat",
+      "fault": "leaning forward",
+      "view": "diagonal",
+      "measure": "lean",
+      "direction": "above",
+      "limit": 57.47,
+      "videos": 20
+    },
+    {
+      "exercise": "squat",
+      "fault": "leaning forward",
+      "view": "side",
+      "measure": "lean",
+      "direction": "above",
+      "limit": 76.22,
+      "videos": 20
+    },
+    {
+      "exercise": "squat",
+      "fault": "knees caving in",
+      "view": "front",
+      "measure": "knee_width",
+      "direction": "below",
+      "limit": 1.05,
+      "videos": 20
+    }
+  ]
+}

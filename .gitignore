@@ -24,3 +24,10 @@ Thumbs.db
 # Made by pip install -e and by pytest
 *.egg-info/
 .pytest_cache/
+
+# The app needs the final Model A and the feedback settings (the exception made in Phase 0)
+!models/model_a_final_*.pt
+!models/feedback.json
+
+# Own videos, user's faces stay out
+data/own/
