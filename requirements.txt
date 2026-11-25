@@ -23,6 +23,7 @@ matplotlib
 tqdm
 pytest
 ipykernel          # lets VS Code run notebooks in this environment
+ipywidgets         # green progress bars in the notebook
 
 # Project's personal helpers
 -e .

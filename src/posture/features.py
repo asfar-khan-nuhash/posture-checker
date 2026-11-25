@@ -36,7 +36,7 @@ def pixel_points(keypoints: pd.DataFrame) -> np.ndarray:
 
 def normalise(keypoints: pd.DataFrame) -> pd.DataFrame:
     """
-    Body points 11-28 centred on the hips and divided by torso length (shoulders to hips).
+    Body points 11-28 centred on the hips and divided by the pose size..
     
     Pose size is the larger of 2.5 torso lengths and the distance from the hips to the
     farthest body point, both measured on the picture (MediaPipe's pose-classification
