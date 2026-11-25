@@ -1,4 +1,4 @@
-"""Fault rules from joint angles, coaching tips, and the rating, shared by the notebook and the app."""
+"""Fault rules from joint angles, coaching tips, and the rating, shared by the notebook and predict()."""
 
 import numpy as np
 import pandas as pd

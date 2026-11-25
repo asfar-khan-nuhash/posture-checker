@@ -1,4 +1,4 @@
-"""Frame sampling and MediaPipe pose extraction, to be shared by the notebook and the application."""
+"""Frame sampling and MediaPipe pose extraction, to be shared by the notebook and predict()."""
 
 from pathlib import Path
 

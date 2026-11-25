@@ -1,4 +1,4 @@
-"""Score a new video end to end: video → keypoints → Model A → score, faults and tips. The app imports this."""
+"""Score a new video end to end: video → keypoints → Model A → score, faults and tips."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,7 +15,7 @@ from posture.pose import BODY, extract_video, make_landmarker
 
 @dataclass
 class Feedback:
-    """Everything the app shows for one video."""
+    """Everything predict() shows for one video."""
     
     score: int                # Model A's chance of good form, 0-100
     band: str                 # "good", "needs work" or "poor"
